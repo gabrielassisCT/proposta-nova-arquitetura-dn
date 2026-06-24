@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Arquitetura — Desenvolvimento de Negócios | Cia de Talentos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#EE222B; --black:#1d1d1b; --white:#ffffff;
+    --lime:#b0e600; --green:#00a85c; --blue:#004fce; --purple:#2e22b8; --pink:#e35fcf; --orange:#ff6b1a;
+    --gray:#6b6b6b; --line:#e7e7e7; --bg:#f6f6f4; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Roboto',sans-serif;color:var(--black);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  code,.mono{font-family:'Roboto Mono',monospace}
+
+  /* HERO */
+  header.hero{background:var(--black);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+  header.hero .dot{position:absolute;border-radius:50%}
+  .d1{width:280px;height:280px;background:var(--red);top:-90px;right:-60px;opacity:.9}
+  .d2{width:120px;height:120px;border:8px solid var(--lime);border-radius:50%;bottom:-30px;left:8%;}
+  .d3{width:60px;height:60px;background:var(--blue);top:40px;left:42%}
+  header.hero .wrap{position:relative;z-index:2}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
+  header.hero h1{font-size:46px;font-weight:900;line-height:1.05;letter-spacing:-1px;max-width:760px}
+  header.hero h1 em{font-style:normal;color:var(--red);background:#fff;padding:0 8px}
+  header.hero p.sub{margin-top:20px;font-size:18px;font-weight:300;max-width:640px;color:#e8e8e8}
+  .meta{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:#bdbdbd}
+  .meta b{color:#fff;font-weight:500}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:rgba(176,230,0,.15);border:1px solid var(--lime);color:var(--lime);padding:8px 16px;border-radius:30px;font-size:13px;font-weight:500}
+  .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+
+  /* SECTIONS */
+  section{padding:56px 0}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  h2{font-size:32px;font-weight:900;letter-spacing:-.5px;margin-bottom:8px}
+  h2 .num{color:var(--line);font-size:32px;margin-right:10px}
+  .lead{font-size:17px;color:#3a3a3a;max-width:760px;margin-bottom:32px;font-weight:300}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden}
+  .kpi .big{font-size:38px;font-weight:900;line-height:1;letter-spacing:-1px}
+  .kpi .lbl{font-size:13px;color:var(--gray);margin-top:8px;font-weight:400}
+  .kpi::after{content:"";position:absolute;left:0;top:0;width:5px;height:100%}
+  .kpi.r::after{background:var(--red)} .kpi.b::after{background:var(--blue)}
+  .kpi.o::after{background:var(--orange)} .kpi.g::after{background:var(--green)}
+  .kpi.p::after{background:var(--purple)} .kpi.k::after{background:var(--black)}
+
+  /* PROBLEM CARDS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;border-top:4px solid var(--red)}
+  .pcard h3{font-size:18px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .pcard .ic{font-size:22px}
+  .pcard ul{margin:10px 0 0 0;padding-left:18px}
+  .pcard li{font-size:14.5px;color:#3a3a3a;margin-bottom:7px}
+  .pcard li b{color:var(--black)}
+  .sev{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+  .sev.alta{background:#fde3e4;color:var(--red)}
+  .sev.media{background:#fff0e0;color:var(--orange)}
+  .sev.seg{background:#1d1d1b;color:var(--lime)}
+
+  /* ARCH TREE */
+  .arch{display:grid;grid-template-columns:1fr;gap:14px}
+  .dir{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .dir .head{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;cursor:pointer;user-select:none;transition:background .15s}
+  .dir .head:hover{background:#fafafa}
+  .dir .code{font-family:'Roboto Mono',monospace;font-weight:700;font-size:15px;color:#fff;background:var(--black);padding:6px 11px;border-radius:8px;white-space:nowrap;flex-shrink:0;min-width:42px;text-align:center}
+  .dir .ti{flex:1}
+  .dir .ti h3{font-size:18px;font-weight:700}
+  .dir .ti p{font-size:14px;color:var(--gray);margin-top:3px}
+  .dir .chev{color:var(--gray);font-size:20px;transition:transform .2s;flex-shrink:0;margin-top:4px}
+  .dir.open .chev{transform:rotate(90deg)}
+  .dir .body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .dir.open .body{max-height:900px}
+  .dir .body-in{padding:0 22px 22px 22px}
+  .sub{display:flex;gap:12px;padding:11px 0;border-top:1px dashed var(--line);font-size:14px}
+  .sub .sname{font-weight:500;min-width:230px;color:var(--black)}
+  .sub .sdesc{color:var(--gray);font-size:13.5px}
+  .barcode{height:4px;width:100%}
+
+  /* MAPPING TABLE */
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  .tbl th{background:var(--black);color:#fff;text-align:left;padding:13px 16px;font-weight:500;font-size:13px}
+  .tbl td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+  .tbl tr:nth-child(even) td{background:#fafafa}
+  .tbl .from{color:var(--gray)}
+  .tbl .arrow{color:var(--red);font-weight:700;text-align:center;width:36px}
+  .tbl .to{font-weight:500}
+  .pill{display:inline-block;font-family:'Roboto Mono',monospace;font-size:11px;font-weight:500;background:#eef;color:var(--blue);padding:2px 7px;border-radius:6px;margin-right:4px}
+
+  /* GOVERNANCE */
+  .gov{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .gcard h3{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .gcard h3 .sq{width:14px;height:14px;border-radius:4px}
+  .gcard p,.gcard li{font-size:14px;color:#3a3a3a}
+  .gcard ul{padding-left:18px;margin-top:6px}
+  .gcard li{margin-bottom:6px}
+  .ex{font-family:'Roboto Mono',monospace;font-size:12.5px;background:#f3f3f1;border-radius:7px;padding:8px 11px;margin-top:8px;display:block;color:#333}
+  .ex .bad{color:var(--red);text-decoration:line-through}
+  .ex .good{color:var(--green)}
+
+  /* PHASES */
+  .phases{position:relative;padding-left:8px}
+  .ph{display:flex;gap:20px;padding-bottom:8px}
+  .ph .marker{display:flex;flex-direction:column;align-items:center}
+  .ph .circle{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0}
+  .ph:nth-child(2) .circle{background:var(--orange)}
+  .ph:nth-child(3) .circle{background:var(--blue)}
+  .ph:nth-child(4) .circle{background:var(--green)}
+  .ph:nth-child(5) .circle{background:var(--purple)}
+  .ph .vline{width:2px;flex:1;background:var(--line);margin:6px 0}
+  .ph .pcont{padding-bottom:26px}
+  .ph h3{font-size:17px;font-weight:700}
+  .ph .when{font-size:12px;color:var(--gray);font-weight:500;text-transform:uppercase;letter-spacing:1px}
+  .ph p{font-size:14.5px;color:#3a3a3a;margin-top:5px}
+
+  /* DECISIONS */
+  .dec{background:var(--black);color:#fff;border-radius:18px;padding:36px 32px}
+  .dec h2{color:#fff}
+  .dec .lead{color:#ccc}
+  .qcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  .qcard .qn{display:inline-block;font-family:'Roboto Mono',monospace;font-size:12px;color:var(--lime);font-weight:700;margin-bottom:6px}
+  .qcard h3{font-size:16px;font-weight:500;color:#fff}
+  .qcard p{font-size:13.5px;color:#bdbdbd;margin-top:5px}
+
+  footer{background:var(--black);color:#aaa;padding:40px 0;font-size:13px;text-align:center}
+  footer .red{color:var(--red);font-weight:700}
+
+  @media(max-width:760px){
+    header.hero h1{font-size:32px}
+    .grid2,.gov{grid-template-columns:1fr}
+    .sub{flex-direction:column;gap:3px}
+    .sub .sname{min-width:0}
+    .dir .head{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div>
+  <div class="wrap">
+    <span class="tag">Plano Final de Execução · Revisão 4</span>
+    <h1>Nova arquitetura para o <em>Desenvolvimento de Negócios</em></h1>
+    <p class="sub">Mapeamento completo do SharePoint da área e proposta de uma estrutura organizacional sistêmica, padronizada e à prova de bagunça — para você validar antes de qualquer mudança.</p>
+    <div class="meta">
+      <span><b>Área:</b> Desenvolvimento de Negócios (DN)</span>
+      <span><b>Fonte:</b> SharePoint /sites/Public</span>
+      <span><b>Data:</b> 22/06/2026</span>
+    </div>
+    <div class="status">Revisão 4 · decisões fechadas · pronto para a simulação (dry-run) · nada foi alterado ainda</div>
+  </div>
+</header>
+
+<!-- AUDITORIA PRÉ-MIGRAÇÃO -->
+<section style="background:#fff;border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker">Relatório · Auditoria Pré-Migração</div>
+    <h2>Auditoria final antes do script</h2>
+    <p class="lead">Revisão completa do desenho contra a estrutura real mapeada, o de-para (115 itens) e o mapa de convergência (9 temas). Conclusão: a arquitetura está <b>pronta para virar script</b>, com guardrails de segurança e <b>4 decisões a confirmar</b> antes de rodar.</p>
+
+    <div class="pcard" style="border-top-color:var(--green);margin-bottom:22px">
+      <h3><span class="ic">✓</span> Veredito</h3>
+      <p style="font-size:14.5px;color:#3a3a3a;margin-top:6px"><b>Aprovada para execução faseada.</b> Todo item da raiz tem destino definido, o esqueleto numérico é preservado — o único número novo é o <b>03_Backoffice</b>; 00, 01, 02, 04, 05, 06 e 07 mantêm a numeração atual — e o modelo de ciclo-no-lugar reduz a mudança real. Nada é movido ou excluído sem dry-run, log e backup.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="gcard">
+        <h3><span class="sq" style="background:var(--green)"></span> Cobertura &amp; integridade</h3>
+        <ul>
+          <li><b>100% dos itens da raiz</b> têm destino (8 pastas numeradas + 6 soltas + 5 arquivos avulsos).</li>
+          <li><b>Esqueleto preservado</b>: 00, 01, 02, 04, 05, 06, 07 mantêm número e sentido; só entra o <b>03</b>.</li>
+          <li><b>Classificação aplicada</b>: cíclico (acumula no lugar) × evergreen (versão única) × arquivo.</li>
+          <li><b>9 temas espalhados</b> com convergência definida (aba "Mapa de Convergência").</li>
+        </ul>
+      </div>
+      <div class="gcard">
+        <h3><span class="sq" style="background:var(--red)"></span> Riscos tratados</h3>
+        <ul>
+          <li><b>Colisão de nomes</b> ao juntar duplicatas (ex.: "One Pager" em 2 pastas): mantém ambos com sufixo, nunca sobrescreve.</li>
+          <li><b>Dados sensíveis</b> (senhas, financeiro): isolados em área restrita.</li>
+          <li><b>Executáveis/lixo</b> (.exe, instaladores, .pst): vão para quarentena, não para o operacional.</li>
+          <li><b>Itens inacessíveis</b> (erro do conector): script ignora e lista para conferência manual.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 12px;font-size:20px;font-weight:900">O que o script vai fazer</h3>
+    <table class="tbl">
+      <tr><th style="width:28%">Tipo de modificação</th><th>Detalhe</th><th style="width:15%">Escala</th></tr>
+      <tr><td class="to">Consolidar temas</td><td>Material espalhado num destino único — Logos (6→1), Precificação (5→1), Concorrência, Clientes, Playbook, Portfólio, Comissões…</td><td>9 temas</td></tr>
+      <tr><td class="to">Absorver pastas soltas</td><td>LOGO, LOGOS SEM AUTORIZAÇÃO, Cliente Ativos, Arquitetura Produtos, Projetos + 5 arquivos da raiz → diretórios certos</td><td>6 pastas + 5 arq.</td></tr>
+      <tr><td class="to">Unificar backoffice</td><td>"0 Back Office - DN" + "Gestão de BackOffice" → <span class="pill">03</span></td><td>2 → 1</td></tr>
+      <tr><td class="to">Arquivar legado (frio)</td><td>"Antigo / Anteriores / Z-Antigo / _old" e material pré-2020 → <span class="pill">07</span></td><td>100+ pastas</td></tr>
+      <tr><td class="to">Renomear / padronizar</td><td>Ciclos AA.AA, datas AAAA-MM-DD, corrigir typos (Porfólio, ASSESSEMTS, Intitucional…)</td><td>amplo</td></tr>
+      <tr><td class="to">Isolar sensível</td><td>Senhas, .exe, dados financeiros/sócios → área restrita / quarentena</td><td>~13 itens</td></tr>
+      <tr><td class="to">Excluir (com confirmação)</td><td>~30 pastas vazias + duplicatas bit-a-bit + arquivos "teste"/"não usar"</td><td>~40 itens</td></tr>
+    </table>
+    <p class="lead" style="margin-top:14px;font-size:15px">Impacto agregado (nível de pasta): <b>~18% permanece</b> idêntico · <b>~58% muda de lugar/nome</b> · <b>~16% vai para arquivo</b> · <b>~8% é excluído</b>. A mudança que exige "reaprender" no material vigente fica em torno de <b>um terço</b>.</p>
+
+    <div class="gcard" style="margin-top:22px">
+      <h3><span class="sq" style="background:var(--blue)"></span> Guardrails do script (como rodamos com segurança)</h3>
+      <ul>
+        <li><b>Dry-run primeiro</b>: simula e gera o relatório de tudo que faria, sem tocar em nada.</li>
+        <li><b>Backup / ponto de restauração</b> da biblioteca antes da execução real.</li>
+        <li><b>Reversível</b>: cada movimentação registrada em log origem→destino, permitindo desfazer.</li>
+        <li><b>Nunca sobrescreve</b>: colisão de nome mantém os dois (sufixo), nada é perdido.</li>
+        <li><b>Mover = metadado</b>: dentro da mesma biblioteca é rápido e não re-sobe arquivo — mesmo nos ramos de dezenas de GB.</li>
+        <li><b>Faseado</b>: segurança → vigente → arquivo → limpeza, cada fase validável.</li>
+      </ul>
+    </div>
+
+    <div class="gcard" style="margin-top:18px">
+      <h3><span class="sq" style="background:var(--orange)"></span> Fora do script — fica para vocês (manual)</h3>
+      <ul>
+        <li><b>Material fora da biblioteca DN</b>: "Volix - Pricing/Propostas Concorrentes" (site Arquivos) e itens em <b>OneDrive pessoal</b> — só o dono move. Listados no Mapa de Convergência.</li>
+        <li><b>Portfólio CT "OFICIAL"</b> vive em outro site (Growth Marketing) — alinhar a fonte da verdade antes de consolidar.</li>
+        <li><b>Permissões</b> das pastas sensíveis (restrição real de acesso) — depende do TI.</li>
+      </ul>
+    </div>
+
+    <div class="dec" style="margin-top:24px">
+      <div class="kicker" style="color:var(--lime)">Decisões — todas fechadas ✓</div>
+      <h2 style="color:#fff">O que foi decidido</h2>
+      <div class="qcard"><span class="qn">✓</span><h3><b>03 = Backoffice</b>; 00, 01, 02, 04, 05, 06, 07 mantêm a numeração.</h3></div>
+      <div class="qcard"><span class="qn">✓</span><h3><b>Nada é apagado</b> — vazias, duplicatas e "teste/não usar" vão para <code>07.4 Quarentena</code>, com lista do que foi.</h3></div>
+      <div class="qcard"><span class="qn">✓</span><h3><b>Portfólio CT</b> = versão do DN (2025/mais recente); a "OFICIAL" de outro site fica fora.</h3></div>
+      <div class="qcard"><span class="qn">✓</span><h3><b>Sensíveis ficam no contexto</b> (senhas, confidenciais, contratos, dados pessoais) — fora do script; permissão a cargo do TI.</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO NÚMEROS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">01 · Diagnóstico</div>
+    <h2>O que encontramos no mapeamento</h2>
+    <p class="lead">Percorri recursivamente toda a área de DN no SharePoint — todas as pastas numeradas (00–07) e também as pastas e arquivos soltos na raiz. O retrato abaixo resume o tamanho do desafio.</p>
+    <div class="kpis">
+      <div class="kpi r"><div class="big">~170&nbsp;GB</div><div class="lbl">Volume total mapeado na área</div></div>
+      <div class="kpi b"><div class="big">8</div><div class="lbl">Diretórios numerados + 6 pastas soltas na raiz</div></div>
+      <div class="kpi o"><div class="big">100+</div><div class="lbl">Pastas "Antigo / Anteriores / Z-Antigo" espalhadas</div></div>
+      <div class="kpi g"><div class="big">30+</div><div class="lbl">Pastas vazias (placeholders nunca usados)</div></div>
+      <div class="kpi p"><div class="big">6</div><div class="lbl">Locais diferentes tratando de "logos"</div></div>
+      <div class="kpi k"><div class="big">3</div><div class="lbl">Alertas de segurança (senhas, .exe, dados financeiros)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO PROBLEMAS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="pcard">
+        <h3><span class="ic">🌳</span> Raiz poluída <span class="sev alta">Alta</span></h3>
+        <ul>
+          <li>As pastas padronizadas <b>00–07</b> convivem com pastas soltas fora do padrão: <code>0 Back Office - DN</code>, <code>Cliente Ativos</code>, <code>LOGO</code>, <code>LOGOS SEM AUTORIZAÇÃO</code>, <code>Projetos</code> e <code>Arquitetura Produtos</code>.</li>
+          <li>Há ainda <b>5 arquivos soltos</b> na raiz (Booster Globo, PRESENTES CS 2025, Projetos VENDIDOS…).</li>
+          <li>Existe um <code>0 Back Office</code> na raiz <b>e</b> um <code>Gestão de BackOffice</code> dentro do 00 — backoffice em dois lugares.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span class="ic">📑</span> Legado sem destino <span class="sev media">Média</span></h3>
+        <ul>
+          <li>Pastas <code>Antigo</code>, <code>Anteriores</code>, <code>Z-Antigo</code>, <code>_old</code>, <code>ID ANTERIOR</code> em quase todos os ramos.</li>
+          <li>Blocos grandes: <code>C&amp;D/Antigo</code> (4,1&nbsp;GB), <code>Modelos ANTERIORES</code> (11,6&nbsp;GB), <code>Passagem de Bastão</code> (~65&nbsp;GB), faturamentos de <b>1995–2008</b>.</li>
+          <li>O legado mistura-se ao material vigente, dificultando achar o que está em uso.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span class="ic">👯</span> Duplicidades &amp; versões <span class="sev media">Média</span></h3>
+        <ul>
+          <li><code>MODELOS C&amp;D / MODELOS C&amp;D</code> (pasta com nome igual ao pai); <code>MODELOS 2026</code> duplicado; <code>Produtos EB Geral</code> em 3 versões.</li>
+          <li><code>Base_Moskit.csv</code> = <code>Base_teste.csv</code> (idênticos); <code>planilha gestão de logo.xlsx</code> repetida.</li>
+          <li>Versionamento manual: <code>- Copia</code>, <code>(1)</code>, <code>V3/V4/V5</code>, <code>não usar</code> espalhados.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span class="ic">🏷️</span> Tema "Logos" fragmentado <span class="sev media">Média</span></h3>
+        <ul>
+          <li>Logos e autorizações em <b>6 lugares</b>: <code>LOGO</code>, <code>LOGOS SEM AUTORIZAÇÃO</code>, <code>Cliente Ativos/Logos Parceiros</code>, <code>Cliente Ativos/antigo</code>, <code>07_ARQUIVO/Atualização logos</code> e dentro de Controles.</li>
+          <li>Sem uma fonte única da verdade sobre quem autoriza/não autoriza divulgação.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span class="ic">🔒</span> Riscos de segurança <span class="sev seg">Segurança</span></h3>
+        <ul>
+          <li><b>Senhas em planilhas</b>: <code>Plataformas - LOGINS E SENHAS.xlsx</code>, <code>Senhas - Cia de Experts.xlsx</code>.</li>
+          <li><b>Executáveis</b> em biblioteca de documentos: instalador <code>epskit_x64</code> (~653&nbsp;MB) e <code>RPA…1.exe</code> (68&nbsp;MB).</li>
+          <li><b>Dados financeiros/sócios</b> protegidos só por nome de pasta ("SÓ COM AUTORIZAÇÃO"), não por permissão real.</li>
+        </ul>
+      </div>
+      <div class="pcard">
+        <h3><span class="ic">✏️</span> Nomenclatura inconsistente <span class="sev media">Média</span></h3>
+        <ul>
+          <li>Capitalização caótica (<code>CICLO/Ciclo/ciclo</code>, <code>PEDRAS/Pedras</code>) e separadores misturados (<code>24.25</code> vs <code>24-25</code> vs <code>24_25</code>).</li>
+          <li>Erros de digitação: <code>Porfólio</code>, <code>ASSESSEMTS</code>, <code>Intitucional</code>, <code>EBIDA</code>, <code>Rela´torio</code>.</li>
+          <li>Datas em 3 formatos e nomes genéricos (<code>Documento.docx</code>, <code>modelo.xlsx</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDITORIA -->
+<section>
+  <div class="wrap">
+    <div class="kicker">02 · Auditoria</div>
+    <h2>Auditoria da arquitetura — revisão 2</h2>
+    <p class="lead">Revisei o desenho contra a estrutura real e contra a sua recomendação. O ponto central: <b>nem todo material é cíclico</b>. Tratar tudo igual é o que gera retrabalho e obriga a manter duas árvores (novos × antigos). A regra abaixo resolve isso.</p>
+
+    <div class="pcard" style="border-top-color:var(--green);margin-bottom:22px">
+      <h3><span class="ic">✓</span> Sua recomendação, incorporada</h3>
+      <p style="font-size:14.5px;color:#3a3a3a;margin-top:6px">Ciclo encerrado <b>não vai para o arquivo</b>. Ele vira uma subpasta de ciclo dentro da própria área — ex.: <code>0.1 Metas/Ciclo 25.26</code>, depois <code>/Ciclo 26.27</code>. Assim existe <b>uma estrutura só</b>: o histórico mora ao lado do vigente, sem uma segunda árvore para administrar no dia a dia.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="pcard" style="border-top-color:var(--blue)">
+        <h3><span class="ic">🔄</span> Conteúdo cíclico</h3>
+        <p style="font-size:14px;color:var(--gray);margin:6px 0 8px">Organiza-se por <b>subpastas de ciclo, no lugar</b>. O vigente fica em destaque; os ciclos anteriores ficam logo abaixo.</p>
+        <ul>
+          <li>Metas &amp; OKRs</li><li>Comissões</li><li>Relatórios executivos &amp; forecast</li>
+          <li>Propostas enviadas</li><li>Pesquisa NPS / Concorrência (por ano)</li><li>Campanhas comerciais</li>
+        </ul>
+      </div>
+      <div class="pcard" style="border-top-color:var(--orange)">
+        <h3><span class="ic">📌</span> Conteúdo evergreen (vivo)</h3>
+        <p style="font-size:14px;color:var(--gray);margin:6px 0 8px">Tem <b>uma versão única viva</b>, atualizada no lugar — <b>sem</b> pasta de ciclo. Não se acumula.</p>
+        <ul>
+          <li>Playbook &amp; processos</li><li>Templates &amp; identidade visual</li><li>Catálogo / arquitetura de produtos</li>
+          <li>Descritivos PSF</li><li>ICP &amp; definição de segmentação</li><li>Política / tabela de preço vigente · logos · base de clientes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gcard" style="margin-top:22px">
+      <h3><span class="sq" style="background:var(--red)"></span> O que muda em relação à revisão 1</h3>
+      <ul>
+        <li><b>07 deixa de receber ciclos recentes.</b> Vira arquivo <b>frio</b>: só material genuinamente morto (produto/cliente extinto, histórico pré-2020, passagem de bastão, lixo de sistema).</li>
+        <li><b>Fim das pastas "ANTERIORES" paralelas.</b> O ano anterior de um modelo passa a ser uma subpasta de ciclo no mesmo lugar — não um depósito separado de 11&nbsp;GB.</li>
+        <li><b>Profundidade limitada a ~4 níveis</b> para manter a navegação simples (hoje há ramos com 7–8 níveis).</li>
+        <li><b>Ciclo vigente sempre sinalizado</b> (atalho fixado ou sufixo <code>_ATUAL</code>) para ninguém cavar pastas antigas por engano.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NOVA ARQUITETURA -->
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker">03 · Proposta revisada</div>
+    <h2>A nova arquitetura</h2>
+    <p class="lead">Mantemos a lógica dos <b>8 diretórios numerados</b> do seu modelo — porque é boa e já começou a ser adotada — mas a tornamos completa e fechada: tudo que está solto na raiz ganha um lar, o material vigente fica vivo, os ciclos se acumulam <b>no próprio lugar</b>, e só o que está morto vai para o arquivo frio. <b>Clique em cada diretório</b> para ver as subpastas propostas.</p>
+
+    <div class="arch">
+
+      <div class="dir" data-c="--red">
+        <div class="head"><span class="code">00</span><div class="ti"><h3>Gestão &amp; Estratégia</h3><p>Decisão estratégica, planejamento, OKRs, dados executivos e governança da área.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">0.1 Planejamento &amp; OKRs</span><span class="sdesc">Metas, planos e OKRs em subpastas por ciclo, no lugar (25.26 → 26.27…).</span></div>
+          <div class="sub"><span class="sname">0.2 Relatórios Executivos &amp; Conselho</span><span class="sdesc">Apresentações de diretoria, painéis e forecasts.</span></div>
+          <div class="sub"><span class="sname">0.3 Inteligência de Mercado</span><span class="sdesc">Estudos macro, benchmarks e tendências.</span></div>
+          <div class="sub"><span class="sname">0.4 Rituais &amp; Atas</span><span class="sdesc">DN News, atas, comunicados e comitês.</span></div>
+          <div class="sub"><span class="sname">0.5 Processos &amp; Políticas da Área</span><span class="sdesc">Governança, LGPD, responsabilidades, este documento de arquitetura.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--blue">
+        <div class="head"><span class="code">01</span><div class="ti"><h3>Inteligência Comercial</h3><p>Análises, ICP, pipeline, concorrência e estudos de inteligência de vendas.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">1.1 Diagnósticos Comerciais</span><span class="sdesc">Desempenho, conversão, ciclo, Growth Machine.</span></div>
+          <div class="sub"><span class="sname">1.2 Segmentação &amp; ICP</span><span class="sdesc">Setores, pedras, ICPs (histórico antigo → 07).</span></div>
+          <div class="sub"><span class="sname">1.3 Pipeline &amp; Dados (Power BI)</span><span class="sdesc">Bases, dashboards .pbix vigentes, pipeline B2B/CNPJ.</span></div>
+          <div class="sub"><span class="sname">1.4 Concorrência &amp; Benchmark</span><span class="sdesc">Mapeamentos por ano + propostas concorrentes (acesso restrito).</span></div>
+          <div class="sub"><span class="sname">1.5 Pesquisa de Satisfação (NPS)</span><span class="sdesc">Pesquisas por ano fiscal.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--green">
+        <div class="head"><span class="code">02</span><div class="ti"><h3>Vendas (Operação Comercial)</h3><p>Playbook, processos, propostas, modelos vigentes, treinamentos e campanhas.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">2.1 Playbook de Vendas</span><span class="sdesc">Versão única vigente, sem cópias paralelas.</span></div>
+          <div class="sub"><span class="sname">2.2 Processos &amp; Gestão de Vendas</span><span class="sdesc">Funil, prospecção, CRM (Moskit), negociação.</span></div>
+          <div class="sub"><span class="sname">2.3 Modelos de Proposta</span><span class="sdesc">Por linha (Portas, E&amp;L, C&amp;D, EB): vigente no topo + ciclos anteriores como subpasta — sem "ANTERIORES" à parte.</span></div>
+          <div class="sub"><span class="sname">2.4 Treinamentos Comerciais</span><span class="sdesc">Onboarding, CRM, workshops.</span></div>
+          <div class="sub"><span class="sname">2.5 Ações Comerciais &amp; Campanhas</span><span class="sdesc">CT Friday, Virada Comercial, prospecção ativa.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--orange">
+        <div class="head"><span class="code">03</span><div class="ti"><h3>Backoffice &amp; Operações</h3><p>Rotinas administrativas que sustentam vendas — consolida o "0 Back Office" e afins.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">3.1 Processos de Backoffice</span><span class="sdesc">Playbook, instruções de trabalho, fluxos de apoio.</span></div>
+          <div class="sub"><span class="sname">3.2 Clientes Ativos &amp; Relacionamento</span><span class="sdesc">Base oficial de clientes, off-limits, CS.</span></div>
+          <div class="sub"><span class="sname">3.3 Gestão de Logos</span><span class="sdesc"><b>Fonte única</b>: autorizados, não autorizados, parceiros.</span></div>
+          <div class="sub"><span class="sname">3.4 Comissões &amp; Política</span><span class="sdesc">Controle por ciclo + política vigente.</span></div>
+          <div class="sub"><span class="sname">3.5 Precificação &amp; Regras Comerciais</span><span class="sdesc">Tabelas, desmembramento, regras de desconto.</span></div>
+          <div class="sub"><span class="sname">3.6 RFP / RFI &amp; Cadastros 🔒</span><span class="sdesc">Repositório RFI, plataformas, due diligence — acesso restrito.</span></div>
+          <div class="sub"><span class="sname">3.7 Documentos Administrativos 🔒</span><span class="sdesc">Fiscais, financeiros, sócios, ESG — permissão dedicada.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--pink">
+        <div class="head"><span class="code">04</span><div class="ti"><h3>Marketing, Branding &amp; Growth</h3><p>Comunicação, marca, employer branding, eventos e growth.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">4.1 Employer Branding</span><span class="sdesc">Guias, kits e portfólio de EB.</span></div>
+          <div class="sub"><span class="sname">4.2 Biblioteca de Materiais</span><span class="sdesc">One-pages, e-books, cases por tema.</span></div>
+          <div class="sub"><span class="sname">4.3 Mídia &amp; Comunicação</span><span class="sdesc">Artes, vídeos, newsletters, landing pages.</span></div>
+          <div class="sub"><span class="sname">4.4 Eventos &amp; Ativações</span><span class="sdesc">ENLA, Carreira dos Sonhos, ativações de marca.</span></div>
+          <div class="sub"><span class="sname">4.5 Growth &amp; Funil</span><span class="sdesc">Experimentos, novo funil, automações.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--purple">
+        <div class="head"><span class="code">05</span><div class="ti"><h3>Materiais de Apresentação</h3><p>Decks institucionais, estratégicos e templates oficiais.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">5.1 Institucionais</span><span class="sdesc">Portfólio CT (versão única vigente), usados com clientes.</span></div>
+          <div class="sub"><span class="sname">5.2 Estratégicas</span><span class="sdesc">Diretoria, liderança, LATAM, Canadá.</span></div>
+          <div class="sub"><span class="sname">5.3 Gerais &amp; Temáticas</span><span class="sdesc">GenZ, diversidade, dados de mercado.</span></div>
+          <div class="sub"><span class="sname">5.4 Templates &amp; Identidade Visual</span><span class="sdesc">Modelos oficiais, layouts, banco de imagens.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--lime">
+        <div class="head"><span class="code">06</span><div class="ti"><h3>Projetos &amp; Produtos</h3><p>Catálogo de produtos, parcerias e documentação técnica — absorve "Arquitetura Produtos".</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">6.1 Catálogo &amp; Arquitetura de Produtos</span><span class="sdesc">Matriz de Produtos e Arquitetura de Portfólio (índice mestre).</span></div>
+          <div class="sub"><span class="sname">6.2 Parcerias Comerciais</span><span class="sdesc">Contratos de indicação, finders fee, parceiros.</span></div>
+          <div class="sub"><span class="sname">6.3 Descritivo das Soluções (PSF)</span><span class="sdesc">Guias e fichas técnicas por produto.</span></div>
+          <div class="sub"><span class="sname">6.4 Projetos DN</span><span class="sdesc">JF, PotencIAliza, Único, projetos estruturados.</span></div>
+        </div></div>
+      </div>
+
+      <div class="dir" data-c="--black">
+        <div class="head"><span class="code">07</span><div class="ti"><h3>Arquivo Frio &amp; Histórico</h3><p>Só material genuinamente morto. Ciclos recentes NÃO entram aqui — ficam na própria área, em subpastas de ciclo.</p></div><span class="chev">▶</span></div>
+        <div class="body"><div class="body-in">
+          <div class="sub"><span class="sname">7.1 Passagem de Bastão</span><span class="sdesc">Arquivos herdados de quem saiu (Renata, Karen, Roberta…) — após triagem.</span></div>
+          <div class="sub"><span class="sname">7.2 Produtos &amp; Clientes Descontinuados</span><span class="sdesc">Soluções extintas, clientes inativos (Monsanto), ferramentas (Skype→Teams).</span></div>
+          <div class="sub"><span class="sname">7.3 Histórico Geral (pré-2020)</span><span class="sdesc">DMRH, Sugar CRM, faturamentos 1995–2015.</span></div>
+          <div class="sub"><span class="sname">7.4 Quarentena de Limpeza</span><span class="sdesc">Instaladores, .pst, lixo de sistema e duplicatas a avaliar/excluir.</span></div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MAPA DE MIGRAÇÃO -->
+<section>
+  <div class="wrap">
+    <div class="kicker">04 · De → Para</div>
+    <h2>Para onde vai cada coisa</h2>
+    <p class="lead">As mudanças estruturais mais importantes. Tudo que está hoje solto ou duplicado tem um destino claro na nova estrutura.</p>
+    <table class="tbl">
+      <tr><th style="width:42%">Hoje (origem)</th><th class="arrow"></th><th>Novo destino</th></tr>
+      <tr><td class="from"><b>Ciclos encerrados</b> (Metas, OKRs, Comissões, Propostas…)</td><td class="arrow">→</td><td class="to">Subpasta de ciclo <b>na própria área</b> — não vão para o arquivo</td></tr>
+      <tr><td class="from"><code>0 Back Office - DN</code> (raiz) + <code>Gestão de BackOffice</code> (dentro do 00)</td><td class="arrow">→</td><td class="to"><span class="pill">03</span> Backoffice &amp; Operações (unificados)</td></tr>
+      <tr><td class="from"><code>LOGO</code> + <code>LOGOS SEM AUTORIZAÇÃO</code> + <code>Cliente Ativos/Logos</code> + logos no Arquivo</td><td class="arrow">→</td><td class="to"><span class="pill">3.3</span> Gestão de Logos (fonte única)</td></tr>
+      <tr><td class="from"><code>Cliente Ativos</code> (raiz)</td><td class="arrow">→</td><td class="to"><span class="pill">3.2</span> Clientes Ativos &amp; Relacionamento</td></tr>
+      <tr><td class="from"><code>Arquitetura Produtos</code> (raiz) + <code>Projetos.xlsx</code></td><td class="arrow">→</td><td class="to"><span class="pill">06</span> Projetos &amp; Produtos</td></tr>
+      <tr><td class="from">5 arquivos soltos na raiz (Booster, PRESENTES CS, Projetos VENDIDOS…)</td><td class="arrow">→</td><td class="to"><span class="pill">02</span>/<span class="pill">03</span> conforme o tema</td></tr>
+      <tr><td class="from">Pastas <code>Antigo / Anteriores / Z-Antigo / _old</code> (100+)</td><td class="arrow">→</td><td class="to">Vira subpasta de ciclo na própria área (in-place); só o obsoleto real → <span class="pill">07</span></td></tr>
+      <tr><td class="from"><code>Passagem de Bastão</code> + <code>HISTÓRICO_GERAL</code> (~70 GB)</td><td class="arrow">→</td><td class="to"><span class="pill">07</span> Arquivo frio (após triagem do descartável)</td></tr>
+      <tr><td class="from">Senhas, <code>.exe</code>, dados financeiros/sócios</td><td class="arrow">→</td><td class="to"><span class="pill">🔒</span> Subpastas com permissão restrita / fora do SharePoint</td></tr>
+      <tr><td class="from">30+ pastas vazias (placeholders)</td><td class="arrow">→</td><td class="to">Remover (ou preencher se ainda fizer sentido)</td></tr>
+      <tr><td class="from">Duplicatas e arquivos <code>teste</code> / <code>não usar</code></td><td class="arrow">→</td><td class="to">Manter 1 versão vigente; resto → 07 ou excluir</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- GOVERNANÇA -->
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker">05 · Governança</div>
+    <h2>Regras para não bagunçar de novo</h2>
+    <p class="lead">Estrutura sozinha não resolve. Estas convenções mantêm a organização viva ao longo do tempo.</p>
+    <div class="gov">
+      <div class="gcard">
+        <h3><span class="sq" style="background:var(--red)"></span> Nomenclatura padrão</h3>
+        <ul>
+          <li>Ciclos sempre como <code>AA.AA</code> (ex.: <code>25.26</code>) — nunca <code>-</code> ou <code>_</code>.</li>
+          <li>Datas no padrão <code>AAAA-MM-DD</code>.</li>
+          <li>Sem acento/maiúscula aleatória nas pastas-irmãs.</li>
+          <li>Ciclo vigente sinalizado (atalho fixado ou sufixo <code>_ATUAL</code>) para acesso rápido.</li>
+        </ul>
+        <span class="ex"><span class="bad">Ciclo 24-25 / CICLO 24_25</span> → <span class="good">Ciclo 24.25</span></span>
+      </div>
+      <div class="gcard">
+        <h3><span class="sq" style="background:var(--blue)"></span> Versionamento</h3>
+        <ul>
+          <li>Uma única versão "vigente" por documento, no nome sem sufixo.</li>
+          <li>Nada de <code>(1)</code>, <code>- Copia</code>, <code>V3/V4</code>, <code>não usar</code> no operacional.</li>
+          <li>Versões antigas vão para <span class="pill">07</span>.</li>
+        </ul>
+        <span class="ex"><span class="bad">Portfolio_GCT V5 não usar.pptx</span> → <span class="good">Portfólio CT.pptx</span></span>
+      </div>
+      <div class="gcard">
+        <h3><span class="sq" style="background:var(--black)"></span> Segurança &amp; acesso 🔒</h3>
+        <ul>
+          <li>Senhas saem de planilhas → gerenciador de senhas corporativo.</li>
+          <li>Executáveis (<code>.exe</code>, instaladores) não ficam em biblioteca de documentos.</li>
+          <li>Dados financeiros/sócios em pasta com <b>permissão real</b>, não só nome.</li>
+        </ul>
+      </div>
+      <div class="gcard">
+        <h3><span class="sq" style="background:var(--green)"></span> Política de ciclo &amp; arquivo</h3>
+        <ul>
+          <li>Ciclo encerrado <b>não é arquivado</b>: vira subpasta de ciclo na própria área.</li>
+          <li><b>Uma estrutura só</b> — nada de manter "novos" e "antigos" em árvores paralelas.</li>
+          <li><span class="pill">07</span> recebe só o morto de verdade (produto/cliente extinto, pré-2020, passagem de bastão).</li>
+          <li>Mídia pesada (<code>.mp4</code>) em área dedicada, não junto a documentos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANO -->
+<section>
+  <div class="wrap">
+    <div class="kicker">06 · Execução em 2 etapas</div>
+    <h2>Como vamos migrar</h2>
+    <p class="lead">Tudo mapeado para a versão final em <b>dois níveis</b> — pastas e arquivos — com scripts separados. Seguro por padrão: cada script roda primeiro em <b>simulação</b> (dry-run), com log e reversão.</p>
+    <div class="grid2">
+      <div class="pcard" style="border-top-color:var(--blue)">
+        <h3><span class="ic">🗂️</span> Etapa 1 — Estrutura (pastas)</h3>
+        <p style="font-size:14px;color:var(--gray);margin:6px 0 8px"><code>Migrar-DN.ps1</code> · plano <code>Plano_de_Migracao.csv</code> (116 linhas).</p>
+        <ul>
+          <li>Cria os diretórios 00–07 e subpastas.</li>
+          <li>Move cada pasta (com seu conteúdo) ao destino; consolida temas; unifica o backoffice.</li>
+          <li>Legado e o que seria excluído → 07 (nada apagado).</li>
+          <li>Reversível por log; nunca sobrescreve.</li>
+        </ul>
+      </div>
+      <div class="pcard" style="border-top-color:var(--orange)">
+        <h3><span class="ic">📄</span> Etapa 2 — Arquivos (organização fina)</h3>
+        <p style="font-size:14px;color:var(--gray);margin:6px 0 8px"><code>Organizar-Arquivos-DN.ps1</code> · plano <code>Plano_Etapa2_Arquivos.csv</code> (91 linhas).</p>
+        <ul>
+          <li>Arruma o que está solto/misturado <b>dentro</b> das pastas.</li>
+          <li><b>47 AUTO</b> · <b>40 decididas</b> · <b>4 sensíveis</b> ficam no lugar.</li>
+          <li>Roda <b>depois</b> da Etapa 1.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gcard" style="margin-top:18px">
+      <h3><span class="sq" style="background:var(--green)"></span> Decisões finas já aplicadas</h3>
+      <ul>
+        <li><b>EB dividido</b>: propostas → 2.3 Modelos/EB · marca e conteúdo → 4.1 Employer Branding.</li>
+        <li><b>TRANSCarreiras (12 GB)</b> → 07 Arquivo (edições encerradas).</li>
+        <li><b>Acesso</b>: Planejamento liderança × backoffice mantidos separados; atas e "Projetos Vendidos" ficam no acesso atual.</li>
+        <li><b>Duplicatas</b>: manter a mais recente, arquivar o resto; Precificação mantém todas as versões.</li>
+        <li><b>Materiais grandes</b>: Projeto Especiais / Estudo de Cadastro mantêm ativos; Dados de Mercado/Diversidade → 4.2 Biblioteca.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMOS PASSOS -->
+<section>
+  <div class="wrap">
+    <div class="dec">
+      <div class="kicker" style="color:var(--lime)">07 · Próximos passos</div>
+      <h2 style="color:#fff">Pronto para executar</h2>
+      <p class="lead">O mapa final está completo (pastas + arquivos) e os scripts estão no pacote <code>Migracao_DN.zip</code>. A execução é no ambiente de vocês, sempre começando pela simulação.</p>
+      <div class="qcard"><span class="qn">1</span><h3><b>Backup</b> da biblioteca (versionamento ligado ou cópia).</h3></div>
+      <div class="qcard"><span class="qn">2</span><h3>Instalar PnP e rodar a <b>simulação da Etapa 1</b> (<code>.\Migrar-DN.ps1</code>) — não altera nada; valida os caminhos.</h3></div>
+      <div class="qcard"><span class="qn">3</span><h3>Executar a Etapa 1 por fase (<code>-Executar</code>), conferindo o <code>log_execucao.csv</code>.</h3></div>
+      <div class="qcard"><span class="qn">4</span><h3>Rodar a <b>Etapa 2</b> (arquivos): resolver os itens REVISAR e aplicar as ações AUTO.</h3></div>
+      <div class="qcard"><span class="qn">!</span><h3>Pendências: a pasta <code>0.1 Planejamento</code> deu erro no conector (conferir manualmente) e a permissão das pastas sensíveis é tarefa do <b>TI</b>.</h3></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Proposta de arquitetura — <span class="red">Desenvolvimento de Negócios · Cia de Talentos</span></p>
+    <p style="margin-top:6px;color:#777">Revisão 4 · Plano final (pastas + arquivos) · Decisões fechadas · Nenhum arquivo movido ainda — pronto para a simulação</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.dir .head').forEach(function(h){
+    h.addEventListener('click',function(){ h.parentElement.classList.toggle('open'); });
+  });
+  // color the barcode strip per dir
+  document.querySelectorAll('.dir').forEach(function(d){
+    var c=getComputedStyle(document.documentElement).getPropertyValue(d.dataset.c);
+    d.querySelector('.code').style.background=c.trim();
+    if(d.dataset.c==='--lime') d.querySelector('.code').style.color='#1d1d1b';
+  });
+  // simple fade-in
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform='none';}})},{threshold:.08});
+  document.querySelectorAll('section .wrap > *').forEach(function(el){el.style.opacity=0;el.style.transform='translateY(14px)';el.style.transition='opacity .5s, transform .5s';io.observe(el);});
+</script>
+</body>
+</html>
